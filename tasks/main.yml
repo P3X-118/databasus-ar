@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2023 Slavi Pantaleev
+# SPDX-FileCopyrightText: 2025 Suguru Hirahara
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+---
+- name: Perform Databasus installation tasks
+  when: databasus_enabled | bool
+  tags:
+    - setup-all
+    - setup-databasus
+    - install-all
+    - install-databasus
+  block:
+    - name: Validate Databasus configuration
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
+    - name: Install Databasus
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
+
+- name: Perform Databasus uninstallation tasks
+  when: not databasus_enabled | bool
+  tags:
+    - setup-all
+    - setup-databasus
+  block:
+    - name: Uninstall Databasus
+      ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"
